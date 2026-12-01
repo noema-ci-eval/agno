@@ -1,20 +1,10 @@
 name: Validation
 
-on:
-  push:
-    branches:
-      - "main"
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-    branches:
-      - "main"
+on: push
 
 jobs:
   style-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.9"]
@@ -47,7 +37,7 @@ jobs:
           mypy .
 
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.12"]
